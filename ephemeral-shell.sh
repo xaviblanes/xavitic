@@ -11,7 +11,7 @@ until docker info >/dev/null 2>&1; do
 done
 
 exec docker run -it --rm \
-  --memory 512m --cpus 1 --pids-limit 256 \
+  --memory 2048m --cpus 2 --pids-limit 256 \
   --add-host dind:host-gateway \
   -e DOCKER_HOST=tcp://dind:2375 \
   docker:27-cli sh
