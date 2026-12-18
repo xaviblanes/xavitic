@@ -1,0 +1,35 @@
+services:
+  dind-daemon:
+    image: docker:27-dind
+    container_name: dumbterm-dind
+    restart: unless-stopped
+    privileged: true
+    environment:
+      DOCKER_TLS_CERTDIR: ""
+    tmpfs:
+      - /var/lib/docker:size=4g
+    # Publica solo lo que realmente vayas a usar desde fuera
+    ports:
+      - "81-99:81-99"
+      - "443:443"
+    healthcheck:
+      test: ["CMD", "docker", "info"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+  dumbterm:
+    build: .
+    container_name: dumbterm
+    restart: unless-stopped
+    depends_on:
+      dind-daemon:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:3000:3000"   # accede por proxy inverso con HTTPS
+    environment:
+      TZ: Europe/Madrid
+      SITE_TITLE: xaviblanes_privat
+      BASE_URL: https://term.tudominio.com   # cámbialo por tu URL real
+      DUMBTERM_PIN: "cambia-esto"            # verifica el nombre en el README
+      DOCKER_HOST: tcp://dind-daemon:2375
