@@ -8,7 +8,6 @@ services:
       DOCKER_TLS_CERTDIR: ""
     tmpfs:
       - /var/lib/docker:size=4g
-    # Publica solo lo que realmente vayas a usar desde fuera
     ports:
       - "81-99:81-99"
       - "443:443"
