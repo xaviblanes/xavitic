@@ -29,5 +29,5 @@ services:
     environment:
       TZ: Europe/Madrid
       SITE_TITLE: xaviTIC
-      BASE_URL: 0.0.0.0
+      BASE_URL: http://localhost:3000
       DOCKER_HOST: tcp://dind-daemon:2375
