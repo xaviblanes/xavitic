@@ -29,7 +29,7 @@ services:
       - "127.0.0.1:3000:3000"   # accede por proxy inverso con HTTPS
     environment:
       TZ: Europe/Madrid
-      SITE_TITLE: xaviblanes_privat
+      SITE_TITLE: xaviTIC
       BASE_URL: https://term.tudominio.com   # cámbialo por tu URL real
       DUMBTERM_PIN: "cambia-esto"            # verifica el nombre en el README
       DOCKER_HOST: tcp://dind-daemon:2375
