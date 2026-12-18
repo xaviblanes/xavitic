@@ -30,6 +30,5 @@ services:
     environment:
       TZ: Europe/Madrid
       SITE_TITLE: xaviTIC
-      BASE_URL: https://term.tudominio.com   # cámbialo por tu URL real
-      DUMBTERM_PIN: "cambia-esto"            # verifica el nombre en el README
+      BASE_URL: 0.0.0.0
       DOCKER_HOST: tcp://dind-daemon:2375
