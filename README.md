@@ -25,7 +25,7 @@ Entorn lleuger de terminal web efímera amb **Docker-in-Docker (DinD)** aïllat,
 ### 1. Clona el repositori
 ```bash
 git clone https://github.com/xaviblanes/xavitic.git
-cd DumbTerm-DinD
+cd xavitic
 ```
 
 ### 2. Construeix i arranca l'entorn
